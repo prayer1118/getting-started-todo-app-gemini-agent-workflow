@@ -54,8 +54,10 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
           tags: |
-            ghcr.io/${{ github.repository_owner }}/todo-gemini-agent-final:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/getting-started-todo-app-gemini-agent-workflow:${{ github.sha }}
             asia-northeast3-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.GCP_AR_REPO }}/todo-gemini-agent-final:${{ github.sha }}
 
       - name: Print image digest
@@ -66,3 +68,4 @@ jobs:
           echo "Image digest: $IMAGE_DIGEST"
           echo "GHCR: ghcr.io/${GITHUB_REPOSITORY_OWNER}/todo-gemini-agent-final@${IMAGE_DIGEST}"
           echo "Artifact Registry: asia-northeast3-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.GCP_AR_REPO }}/todo-gemini-agent-final@${IMAGE_DIGEST}"
+
